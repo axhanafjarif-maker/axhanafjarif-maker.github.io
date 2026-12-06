@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian Syndicate — International Contract Syndication</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182134;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2dd4bf;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 14px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.09), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(45, 212, 191, 0.07), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 15, 23, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #061018;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05111a;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      border: none;
+      filter: brightness(1.06);
+    }
+
+    .badge-count {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .kpi-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--accent-2);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: 1.55rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Controls */
+    .controls {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+    }
+
+    /* Deal Grid */
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.38);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .status-open {
+      background: rgba(45, 212, 191, 0.14);
+      color: var(--accent-2);
+      border-color: rgba(45, 212, 191, 0.3);
+    }
+
+    .status-closing {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .card-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .metric-k {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .metric-v {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .progress-wrap {
+      margin-top: 4px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: rgba(148, 163, 184, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Calculator & Intake Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .field label strong {
+      color: var(--text);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .sim-output {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .sim-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+    }
+
+    .sim-box .k {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .sim-box .v {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    textarea.input {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .notice {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .notice.ok {
+      display: block;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: var(--accent-2);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.76);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .tranche-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.86rem;
+    }
+
+    .tranche-table th, .tranche-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .tranche-table th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .split-grid, .controls {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .form-grid, .kpi-panel, .sim-output {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">MS</span>
+        <span>Meridian Syndicate</span>
+      </a>
+      <nav>
+        <a href="#deals">Active Syndicates</a>
+        <a href="#calculator">Allocation Model</a>
+        <a href="#intake">Originate / Join</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn" id="openWatchlistBtn" type="button">
+          Watchlist <span class="badge-count" id="watchlistCount">0</span>
+        </button>
+        <a class="btn btn-primary" href="#intake">Submit Mandate</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Cross-Border Contract Syndication • Multi-Jurisdiction</span>
+          <h1>Structured Co-Execution for International Commercial Contracts.</h1>
+          <p>
+            Meridian Syndicate pools institutional and commercial partners across borders to underwrite,
+            guarantee, and execute high-value supply, EPC, and trade contracts with transparent tranche splits.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#deals">Explore Live Mandates</a>
+            <a class="btn" href="#calculator">Simulate Allocation</a>
+          </div>
+        </div>
+
+        <div class="kpi-panel">
+          <div class="kpi-box">
+            <div class="kpi-label">Active Syndicated Volume</div>
+            <div class="kpi-value" id="kpiVolume">$148.5M</div>
+            <div class="kpi-sub">Across 6 active contracts</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Avg. Target Gross Yield</div>
+            <div class="kpi-value">11.4%</div>
+            <div class="kpi-sub">12–24 mo contract tenor</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Participating Jurisdictions</div>
+            <div class="kpi-value">14</div>
+            <div class="kpi-sub">Escrow & LC settlement rails</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">On-Time Contract Close</div>
+            <div class="kpi-value">98.2%</div>
+            <div class="kpi-sub">Milestone-verified releases</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="deals">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Active Contract Syndicates</h2>
+            <p>Filter live multi-party contract tranches by sector, region, minimum ticket, or keyword.</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <input class="input" id="searchInput" type="search" placeholder="Search contract ID, corridor, or counterparty type..." />
+          <select class="select" id="sectorFilter" aria-label="Filter by sector">
+            <option value="ALL">All Sectors</option>
+            <option value="Energy & Grid">Energy & Grid</option>
+            <option value="Maritime & Logistics">Maritime & Logistics</option>
+            <option value="Industrial EPC">Industrial EPC</option>
+            <option value="Agri & Commodities">Agri & Commodities</option>
+          </select>
+          <select class="select" id="regionFilter" aria-label="Filter by region">
+            <option value="ALL">All Corridors</option>
+            <option value="Europe - MENA">Europe - MENA</option>
+            <option value="Asia-Pacific">Asia-Pacific</option>
+            <option value="Americas">Americas</option>
+          </select>
+          <select class="select" id="ticketFilter" aria-label="Filter by minimum ticket">
+            <option value="ALL">Any Min. Ticket</option>
+            <option value="250000">$250k+</option>
+            <option value="500000">$500k+</option>
+            <option value="1000000">$1M+</option>
+          </select>
+        </div>
+
+        <div class="deals-grid" id="dealsGrid"></div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Syndicate Allocation & Yield Model</h2>
+            <p>Estimate tranche participation, arrangement fee drag, and projected return before committing.</p>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="panel">
+            <div class="field">
+              <label for="dealSelect">
+                <span>Reference Syndicate Contract</span>
+                <strong id="calcDealTag">SYN-409</strong>
+              </label>
+              <select class="select" id="dealSelect"></select>
+            </div>
+
+            <div class="field">
+              <label for="commitmentRange">
+                <span>Proposed Commitment (USD)</span>
+                <strong id="commitmentDisplay">$1,000,000</strong>
+              </label>
+              <input id="commitmentRange" type="range" min="100000" max="10000000" step="50000" value="1000000" />
+            </div>
+
+            <div class="field">
+              <label for="feeRange">
+                <span>Syndication & Structuring Fee</span>
+                <strong id="feeDisplay">1.50%</strong>
+              </label>
+              <input id="feeRange" type="range" min="0.5" max="4.0" step="0.25" value="1.5" />
+            </div>
+
+            <div class="sim-output">
+              <div class="sim-box">
+                <div class="k">Share of Contract Pool</div>
+                <div class="v" id="shareOut">4.00%</div>
+              </div>
+              <div class="sim-box">
+                <div class="k">Upfront Syndicate Fee</div>
+                <div class="v" id="feeOut">$15,000</div>
+              </div>
+              <div class="sim-box">
+                <div class="k">Est. Gross Contract Return</div>
+                <div class="v" id="grossOut">$124,000</div>
+              </div>
+              <div class="sim-box">
+                <div class="k">Est. Net Payout (End of Tenor)</div>
+                <div class="v" id="netOut" style="color: var(--accent-2);">$1,109,000</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="intake">
+            <h3 style="margin-bottom: 6px; font-size: 1.15rem;">Register Syndicate Interest / Mandate</h3>
+            <p style="color: var(--muted); font-size: 0.86rem; margin-bottom: 16px;">
+              Submit a co-underwriting inquiry or contract origination brief. Stored locally in this demo session.
+            </p>
+            <form id="intakeForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="orgName"><span>Entity / Desk Name</span></label>
+                  <input class="input" id="orgName" required placeholder="e.g., Northsea Trade Partners" />
+                </div>
+                <div class="field">
+                  <label for="roleType"><span>Participation Role</span></label>
+                  <select class="select" id="roleType">
+                    <option value="Co-Underwriter">Co-Underwriter</option>
+                    <option value="Tranche Participant">Tranche Participant</option>
+                    <option value="Contract Originator">Contract Originator</option>
+                    <option value="Logistics / Performance Partner">Logistics / Performance Partner</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="workEmail"><span>Work Email</span></label>
+                  <input class="input" id="workEmail" type="email" required placeholder="desk@company.com" />
+                </div>
+                <div class="field">
+                  <label for="targetTicket"><span>Indicative Ticket (USD)</span></label>
+                  <input class="input" id="targetTicket" type="number" min="50000" step="25000" value="500000" />
+                </div>
+                <div class="field full">
+                  <label for="notes"><span>Contract Corridor & S
