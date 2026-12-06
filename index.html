@@ -1,0 +1,399 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA PRIVATE WEALTH | Bespoke Wealth Architecture & Family Office</title>
+  <meta name="description" content="Institutional private wealth advisory, multi-generational family office structuring, direct private markets, and bespoke portfolio stewardship." />
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070B12',
+            midnight: '#0D1422',
+            slatebank: '#131D31',
+            gold: {
+              DEFAULT: '#C8A96E',
+              light: '#E5CC9A',
+              muted: 'rgba(200, 169, 110, 0.22)',
+              soft: 'rgba(200, 169, 110, 0.10)'
+            },
+            alabaster: '#F5F7FA',
+            mist: '#9AA5B8'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            luxury: '0 24px 60px -15px rgba(0, 0, 0, 0.65)',
+            goldglow: '0 0 35px rgba(200, 169, 110, 0.16)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       CUSTOM INSTITUTIONAL DESIGN SYSTEM & MOTION TOKENS
+       ========================================================================= */
+    :root {
+      --bg-obsidian: #070B12;
+      --bg-midnight: #0D1422;
+      --gold-primary: #C8A96E;
+      --gold-highlight: #E5CC9A;
+      --border-hairline: rgba(200, 169, 110, 0.22);
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F5F7FA;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle architectural grid and ambient radial lighting */
+    .bg-institutional-mesh {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(200, 169, 110, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(30, 58, 110, 0.22) 0%, transparent 50%),
+        linear-gradient(to right, rgba(200, 169, 110, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(200, 169, 110, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+
+    /* Hairline gold borders & glassmorphism */
+    .hairline-gold {
+      border: 1px solid rgba(200, 169, 110, 0.22);
+    }
+
+    .hairline-gold-hover {
+      transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .hairline-gold-hover:hover {
+      border-color: rgba(229, 204, 154, 0.58);
+      box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.8), 0 0 24px rgba(200, 169, 110, 0.09);
+    }
+
+    .glass-panel {
+      background: rgba(13, 20, 34, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(200, 169, 110, 0.18);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E5CC9A 0%, #C8A96E 100%);
+      border: 2px solid #070B12;
+      box-shadow: 0 0 12px rgba(200, 169, 110, 0.55);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    input[type="range"].gold-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].gold-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E5CC9A 0%, #C8A96E 100%);
+      border: 2px solid #070B12;
+      box-shadow: 0 0 12px rgba(200, 169, 110, 0.55);
+      cursor: pointer;
+    }
+
+    /* Smooth image zoom on hover */
+    .photo-zoom img {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-zoom:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Ticker marquee animation */
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 42s linear infinite;
+    }
+
+    .ticker-track.paused {
+      animation-play-state: paused;
+    }
+
+    .ticker-wrapper:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    /* Reveal on scroll */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(200, 169, 110, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(200, 169, 110, 0.5);
+    }
+  </style>
+</head>
+
+<body class="bg-institutional-mesh selection:bg-gold/30 selection:text-gold-light">
+
+  <!-- =======================================================================
+       1. TOP NAVIGATION BAR & LIVE INSTITUTIONAL MARKET TICKER
+       ======================================================================= -->
+  <header id="site-header" class="sticky top-0 z-40 transition-all duration-300">
+    <!-- Live Market Ticker Strip -->
+    <div class="bg-[#05080E] border-b border-gold/20 text-xs font-mono">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-9 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 shrink-0 pr-2 border-r border-gold/20">
+          <span class="relative flex h-2 w-2">
+            <span id="live-dot-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span id="live-dot-core" class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span id="market-feed-status" class="text-[10px] tracking-[0.18em] uppercase text-gold-light font-semibold">DESK FEED</span>
+        </div>
+
+        <!-- Scrolling Ticker Items -->
+        <div class="ticker-wrapper overflow-hidden flex-1 relative">
+          <div id="ticker-track" class="ticker-track items-center gap-7 py-1">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Ticker Controls -->
+        <div class="flex items-center gap-1.5 shrink-0 pl-2 border-l border-gold/20">
+          <button id="btn-toggle-ticker" type="button" title="Pause or Resume Ticker" class="px-2 py-1 rounded text-[10px] tracking-wider uppercase text-mist hover:text-gold-light hover:bg-white/5 transition">
+            Pause
+          </button>
+          <button id="btn-refresh-ticker" type="button" title="Simulate Market Tick" class="px-2 py-1 rounded text-[10px] tracking-wider uppercase text-gold hover:text-gold-light hover:bg-gold/10 transition flex items-center gap-1">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden sm:inline">Tick</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <nav class="glass-panel border-b border-gold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <!-- Brand Monogram & Wordmark (Customizable Placeholder) -->
+        <a href="#top" class="flex items-center gap-3.5 group shrink-0">
+          <div class="w-11 h-11 rounded-xl border border-gold/45 bg-gradient-to-br from-gold/20 via-midnight to-obsidian flex items-center justify-center shadow-goldglow group-hover:border-gold-light transition">
+            <!-- Bespoke SVG Monogram -->
+            <svg class="w-6 h-6 text-gold-light" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18 4L30 29H24.6L22.2 23.8H13.8L11.4 29H6L18 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M15.4 19.6H20.6L18 13.6L15.4 19.6Z" fill="currentColor" fill-opacity="0.35" />
+              <line x1="5" y1="32" x2="31" y2="32" stroke="#C8A96E" stroke-width="1.2" stroke-opacity="0.65" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-serif text-lg sm:text-xl tracking-[0.18em] text-alabaster font-semibold leading-none">
+              AURELIA
+            </div>
+            <div class="text-[10px] tracking-[0.28em] uppercase text-gold mt-1 font-medium">
+              PRIVATE WEALTH
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-mist">
+          <a href="#philosophy" class="hover:text-gold-light transition py-1">Philosophy</a>
+          <a href="#capabilities" class="hover:text-gold-light transition py-1">Capabilities</a>
+          <a href="#allocation-lab" class="hover:text-gold-light transition py-1">Allocation Lab</a>
+          <a href="#insights" class="hover:text-gold-light transition py-1">Insights</a>
+          <a href="#offices" class="hover:text-gold-light transition py-1">Global Offices</a>
+        </div>
+
+        <!-- CTA + Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <button type="button" data-open-consultation class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold to-gold-light text-obsidian font-semibold text-xs sm:text-sm tracking-wide hover:brightness-105 active:scale-[0.99] transition shadow-lg shadow-gold/15">
+            <span>Request Private Consultation</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" class="lg:hidden p-2.5 rounded-xl border border-gold/25 text-alabaster hover:border-gold/50 hover:bg-white/5 transition">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-gold/15 bg-obsidian/95 px-4 py-5 space-y-3">
+        <a href="#philosophy" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-alabaster hover:bg-gold/10 hover:text-gold-light transition">Philosophy</a>
+        <a href="#capabilities" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-alabaster hover:bg-gold/10 hover:text-gold-light transition">Capabilities</a>
+        <a href="#allocation-lab" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-alabaster hover:bg-gold/10 hover:text-gold-light transition">Allocation Lab</a>
+        <a href="#insights" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-alabaster hover:bg-gold/10 hover:text-gold-light transition">Research &amp; Insights</a>
+        <a href="#offices" class="mobile-nav-link block py-2.5 px-3 rounded-xl text-alabaster hover:bg-gold/10 hover:text-gold-light transition">Global Offices</a>
+        <div class="pt-2">
+          <button type="button" data-open-consultation class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-gold to-gold-light text-obsidian font-semibold text-sm text-center shadow-md">
+            Request Private Consultation
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =======================================================================
+       2. HERO SECTION — ARCHITECTURAL PRIVATE BANKING & INSTITUTIONAL METRICS
+       ======================================================================= -->
+  <section id="top" class="relative overflow-hidden border-b border-gold/20">
+    <!-- Background Architectural Image with Parallax & Dark Vignette -->
+    <div id="hero-parallax" class="absolute inset-0 pointer-events-none will-change-transform">
+      <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/070B12/C8A96E?text=AURELIA+PRIVATE+WEALTH';"
+        alt="Monumental glass and stone financial tower at dusk"
+        class="w-full h-full object-cover object-center scale-105 opacity-35"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/70 to-obsidian"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/80 to-transparent"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-8 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-gold/30 bg-midnight/80 text-gold-light text-xs font-mono tracking-[0.16em] uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            <span>Sovereign-Grade Stewardship Since 1998</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-normal text-alabaster leading-[1.06] tracking-tight">
+             enduring capital,
+            <span class="italic text-gold-light">architected</span>
+            across generations.
+          </h1>
+
+          <p class="text-base sm:text-lg text-mist max-w-2xl leading-relaxed font-light">
+            Aurelia Private Wealth advises ultra-high-net-worth families, technology and industrial founders, and institutional endowments. We unite discretionary portfolio construction, cross-border tax governance, and direct private market access under one fiduciary roof.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <button type="button" data-open-consultation class="px-7 py-4 rounded-2xl bg-gradient-to-r from-gold to-gold-light text-obsidian font-semibold text-sm tracking-wide hover:brightness-105 transition shadow-luxury flex items-center justify-center gap-2.5">
+              <span>Schedule a Private Briefing</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </button>
+
+            <a href="#allocation-lab" class="px-7 py-4 rounded-2xl border border-gold/35 bg-midnight/75 hover:bg-midnight hover:border-gold-light text-alabaster font-medium text-sm tracking-wide transition flex items-center justify-center gap-2.5">
+              <span>Explore Allocation Lab</span>
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Editorial Private Salon Card -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl hairline-gold bg-midnight/85 p-4 shadow-luxury photo-zoom">
+            <div class="rounded-xl overflow-hidden aspect-[16/10] relative mb-4">
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/0D1422/C8A96E?text=Private+Advisory+Suite';"
+                alt="Executive boardroom with floor-to-ceiling windows and warm wood accents"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian/85 border border-gold/25 text-[11px] font-mono text-gold-light">
+                ZURICH · PARADEPLATZ SALON
+              </span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-mist">
+              <span>Minimum Mandate</span>
+              <span class="font-mono text-alabaster font-medium">$25,000,000+</span>
+            </div>
+            <div class="mt-2 pt-2 border-t border-gold/15 flex items-center justify-between text-xs text-mist">
+              <span>Fiduciary Standard</span>
+              <span class="font-mono text-emerald-400">100% Conflict-Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Institutional Metrics Strip -->
+      <div id="philosophy" class="mt-16 pt-10 border-t border-gold/20 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div class="reveal-item rounded-2xl bg-midnight/65 border border-gold/15 p-5 sm:p-6">
+          <div class="font-serif text-3xl sm:text-4xl text-gold-light font-semibold">$84.6B</div>
+          <div class="text-xs uppercase tracking-[0.16em] text-mist mt-1.5 font-medium">Assets Under Stewardship</div>
+          <p class="text-xs text-mist/75 mt-2">Across discretionary mandates, family trusts, and direct co-investments.</p>
+        </div>
+
+        <div class="reveal-item rounded-2xl bg-midnight/65 border border-gold/15 p-5 sm:p-6">
+          <div class="font-serif text-3xl sm:text-4xl text-gold-light font-semibold">98.4%</div>
+          <div class="text-xs uppercase tracking-[0.16em] text-mist mt-1.5 font-medium">Annual Client Retention</div>
+          <p class="text-xs text-mist/75 mt-2">Built on transparent fee alignment and disciplined downside protection.</p>
+        </div>
+
+        <div class="reveal-item rounded-2xl bg-midnight/65 border border-gold/15 p-5 sm:p-6">
+          <div class="font-serif text-3xl sm:text-4xl text-gold-light font-semibold">3.2 Gen</div>
+          <div class="text-xs uppercase
